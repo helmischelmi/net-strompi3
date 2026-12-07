@@ -1,0 +1,2 @@
+﻿In Terminal, in the solutipn-folder, you can use the following command to deploy the StromPi3Monitor.ConsoleApp to your Raspberry Pi:
+dotnet build "E:\Projects\NetCore\Pi\Pi.Common\Pi.HWTest_Strompi3\StromPi3Monitor.ConsoleApp\StromPi3Monitor.ConsoleApp.csproj" -c Debug -p:DeployToRaspberry=true

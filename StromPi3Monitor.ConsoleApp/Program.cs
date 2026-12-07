@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Device.Gpio;
+using System.Device.Gpio.Drivers;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -30,7 +31,7 @@ internal class Program
             .ConfigureServices((hostContext, services) =>
             {
                 // Register your hardware implementations here.
-                services.AddSingleton<GpioController>(provider => new GpioController(PinNumberingScheme.Board));
+                services.AddSingleton<GpioController>(provider => new GpioController(new RaspberryPi3Driver()));
                 services.AddSingleton<IUpsStrompiMonitor, UpsStrompiMonitorService>();
                 // Register the inner FotofallenService and the hosted service.
                 services.AddSingleton<LurchiCamService>();
